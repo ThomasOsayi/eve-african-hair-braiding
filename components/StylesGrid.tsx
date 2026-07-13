@@ -1,43 +1,42 @@
 import Image from "next/image";
 import { TEL_HREF } from "@/lib/site";
 
-// Swap the src values for Eve's own photos when you have them
-// (drop files in /public/styles/ and use src="/styles/knotless.jpg")
+// Eve's real work, served from /public/work/
 const CARDS = [
   {
     tag: "Most Requested",
     name: "Knotless Braids",
-    src: "https://images.unsplash.com/photo-1614173968962-0e61c5ed196f?w=800&h=1000&fit=crop&q=80",
+    src: "/work/11-knotless-braids-classic.png",
     alt: "Knotless braids",
   },
   {
     tag: "With Curls",
     name: "Boho Braids",
-    src: "https://images.unsplash.com/photo-1634734162663-6ff483efd839?w=800&h=1000&fit=crop&q=80",
+    src: "/work/06-boho-knotless-braids.png",
     alt: "Long boho braids",
   },
   {
     tag: "Clean Parts",
     name: "Cornrows & Stitch",
-    src: "https://images.unsplash.com/photo-1594254773847-9fce26e950bc?w=800&h=1000&fit=crop&q=80",
+    src: "/work/05-stitch-braids-with-curls.png",
     alt: "Braided crown with clean parts",
   },
   {
     tag: "Light & Soft",
     name: "Passion Twists",
-    src: "https://images.unsplash.com/photo-1592328906746-0a3ca0bde253?w=800&h=1000&fit=crop&q=80",
+    src: "/work/10-passion-twists-bob-burgundy.png",
     alt: "Close-up of twist texture",
   },
   {
     tag: "The Classic",
     name: "Box Braids",
-    src: "https://images.unsplash.com/photo-1617394288063-3f14a74bd83f?w=800&h=1000&fit=crop&q=80",
+    src: "/work/13-knotless-burgundy-boho-ends.png",
     alt: "Classic long box braids, back view",
   },
   {
     tag: "Fresh Fades Welcome",
     name: "Men's Braids",
-    src: "https://images.unsplash.com/photo-1617394245839-76ee06b7f821?w=800&h=1000&fit=crop&q=80",
+    src: "/work/16-mens-stitch-cornrows.png",
     alt: "Cornrows braided back",
   },
 ];

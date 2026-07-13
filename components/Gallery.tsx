@@ -1,17 +1,16 @@
 import Image from "next/image";
 import { SITE } from "@/lib/site";
 
-// Replace with Eve's real work: drop her photos in /public/gallery/
-// and change these to { src: "/gallery/01.jpg", alt: "..." }
+// Eve's real work, served from /public/work/
 const TILES = [
-  { src: "https://images.unsplash.com/photo-1530021217077-d6060dadeacc?w=600&h=800&fit=crop&q=80", alt: "Long box braids" },
-  { src: "https://images.unsplash.com/photo-1634734162663-6ff483efd839?w=600&h=900&fit=crop&q=80", alt: "Long braids styled down" },
-  { src: "https://images.unsplash.com/photo-1594254773847-9fce26e950bc?w=600&h=800&fit=crop&q=80", alt: "Braided crown detail" },
-  { src: "https://images.unsplash.com/photo-1606416132922-22ab37c1231e?w=600&h=800&fit=crop&q=80", alt: "Braids styled with headwrap" },
-  { src: "https://images.unsplash.com/photo-1592328906746-0a3ca0bde253?w=600&h=800&fit=crop&q=80", alt: "Braid texture close-up" },
-  { src: "https://images.unsplash.com/photo-1614173968962-0e61c5ed196f?w=600&h=800&fit=crop&q=80", alt: "Knotless braids portrait" },
-  { src: "https://images.unsplash.com/photo-1631955081622-fb57ae4cb686?w=600&h=900&fit=crop&q=80", alt: "Braids outdoors" },
-  { src: "https://images.unsplash.com/photo-1617394288063-3f14a74bd83f?w=600&h=800&fit=crop&q=80", alt: "Box braids back view" },
+  { src: "/work/01-cornrows-updo-silver.png", alt: "Silver stitch cornrows styled into an updo" },
+  { src: "/work/02-rope-twists-honey-ombre.png", alt: "Long rope twists with honey ombre ends" },
+  { src: "/work/03-braided-mohawk-burgundy-curls.png", alt: "Braided mohawk with burgundy curls" },
+  { src: "/work/14-jumbo-braids-updo-blonde.png", alt: "Jumbo feed-in braids with blonde blend" },
+  { src: "/work/09-boho-knotless-back.png", alt: "Boho knotless braids, back view" },
+  { src: "/work/08-kids-braids-beads.png", alt: "Kids knotless braids with beads" },
+  { src: "/work/04-mens-freestyle-braids.png", alt: "Men's freestyle stitch braids" },
+  { src: "/work/12-braided-bob.png", alt: "Braided bob" },
 ];
 
 export default function Gallery() {

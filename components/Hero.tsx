@@ -86,7 +86,7 @@ export default function Hero() {
         <div className="hero-frame">
           <div className="ph" aria-hidden="true" style={{ position: "absolute", inset: 0 }} />
           <Image
-            src="https://images.unsplash.com/photo-1530021217077-d6060dadeacc?w=900&h=1200&fit=crop&q=80"
+            src="/work/07-twist-mohawk-caramel.png"
             alt="Long box braids styled at Eve African Hair Braiding"
             fill
             priority
