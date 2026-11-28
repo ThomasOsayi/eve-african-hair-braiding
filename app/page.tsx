@@ -25,7 +25,7 @@ export default function Home() {
         {/* ---------- Hero ---------- */}
         <section className="hero" id="top">
           <div className="hero-copy">
-            <p className="label">{HERO.kicker}</p>
+            <p className="label hero-kicker">{HERO.kicker}</p>
             <h1 className="hero-title">
               {HERO.title.map((line, i) => (
                 <span className="line" key={i} style={{ ["--i" as string]: i }}>
@@ -59,6 +59,10 @@ export default function Home() {
               />
             </div>
             <figcaption>Feed-in ponytail, lavender and violet</figcaption>
+            <p className="hero-sticker" aria-hidden="true">
+              women, men
+              <br />& kids
+            </p>
             <figure className="hero-inset" data-reveal="clip">
               <div>
                 <Image
@@ -73,6 +77,18 @@ export default function Home() {
             </figure>
           </figure>
 
+        </section>
+
+        {/* ---------- Styles band ---------- */}
+        <section className="band" aria-label="Styles Eve braids">
+          <p className="band-list" data-reveal>
+            {SERVICES.map((s, i) => (
+              <span key={s.name}>
+                <a href="#menu">{s.name}</a>
+                {i < SERVICES.length - 1 && <i aria-hidden="true"> · </i>}
+              </span>
+            ))}
+          </p>
         </section>
 
         {/* ---------- Intro ---------- */}
@@ -97,7 +113,9 @@ export default function Home() {
         {/* ---------- Styles menu ---------- */}
         <section className="menu" id="menu">
           <div className="menu-head" data-reveal>
-            <h2>The styles</h2>
+            <h2>
+              The <em>styles</em>
+            </h2>
             <p>{SERVICES_NOTE}</p>
           </div>
           <ul className="menu-list">
@@ -124,9 +142,12 @@ export default function Home() {
         </section>
 
         {/* ---------- Work ---------- */}
+        <div className="work-wrap">
         <section className="work" id="work">
           <div className="work-head" data-reveal>
-            <h2>From the chair</h2>
+            <h2>
+              From <em>the chair</em>
+            </h2>
             <a href={SITE.instagramUrl} target="_blank" rel="noopener noreferrer">
               More on Instagram, @{SITE.instagram}
             </a>
@@ -147,6 +168,7 @@ export default function Home() {
             ))}
           </div>
         </section>
+        </div>
 
         {/* ---------- Visit ---------- */}
         <section className="visit" id="visit">
@@ -209,7 +231,10 @@ export default function Home() {
           </p>
         </div>
         <p className="foot-mark" aria-hidden="true">
-          Eve
+          <span>Eve African</span>
+          <span>
+            <em>Hair Braiding</em>
+          </span>
         </p>
         <div className="foot-small">
           <span>

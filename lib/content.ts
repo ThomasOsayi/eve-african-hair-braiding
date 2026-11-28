@@ -60,14 +60,14 @@ export const TEL = `tel:${SITE.phone}`;
 export const TEL2 = `tel:${SITE.phone2}`;
 
 export const HERO = {
-  kicker: "African hair braiding · East Sahara, Las Vegas",
+  kicker: "Eve African Hair Braiding · Las Vegas",
   title: ["Every part,", "placed by hand."],
   body: "Knotless, box, boho and stitch braids, twists and cornrows, for women, men and kids. By appointment, booked over the phone with Eve.",
 };
 
 export const INTRO = {
   text: "When you call, you talk to Eve. Tell her the style, the length and the size you want, send a picture if you have one, and she will quote you straight and give you a time.",
-  sign: "See you in the chair. Eve",
+  sign: "See you in the chair! Eve",
 };
 
 export type Service = { name: string; note: string; photo: Photo };
