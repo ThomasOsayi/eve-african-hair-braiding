@@ -40,6 +40,11 @@ export const PHOTOS = {
   knotlessWaves: p("knotless-burgundy-waves", "Small burgundy knotless braids with wavy ends", 692, 950),
   mensBack: p("mens-cornrows-back", "Men's straight-back cornrows", 530, 829),
   mensFreestyle2: p("mens-freestyle-braids-2", "Men's braids with triangle parts", 675, 898),
+  springTwists: p("spring-twists", "Shoulder-length spring twists with a side part", 1206, 1202, "50% 30%"),
+  swirlStitch: p("swirl-stitch-cornrows", "Freestyle stitch cornrows with swirled parts", 1206, 1058),
+  mensZigzag: p("mens-zigzag-cornrows", "Men's zigzag cornrows", 1206, 1050, "45% 40%"),
+  bohoHoney: p("boho-knotless-honey", "Long honey blonde boho knotless braids", 1206, 1457, "50% 25%"),
+  spaceBuns: p("stitch-braids-space-buns", "Stitch braids swept into curly space buns", 1206, 1070),
 } satisfies Record<string, Photo>;
 
 export const SITE = {
@@ -76,11 +81,11 @@ export type Service = { name: string; note: string; photo: Photo };
 export const SERVICES: Service[] = [
   { name: "Knotless braids", note: "Small to jumbo, any length", photo: PHOTOS.knotlessLong },
   { name: "Box braids", note: "The classic, including bobs", photo: PHOTOS.box },
-  { name: "Boho braids", note: "Knotless with curls left loose", photo: PHOTOS.boho },
+  { name: "Boho braids", note: "Knotless with curls left loose", photo: PHOTOS.bohoHoney },
   { name: "Stitch braids & cornrows", note: "Straight back or freestyle", photo: PHOTOS.kidsStitch },
-  { name: "Kinky twists", note: "Rope, Senegalese and kinky", photo: PHOTOS.kinky },
-  { name: "Feed-ins & updos", note: "Ponytails, buns, color blends", photo: PHOTOS.feedIn },
-  { name: "Men's braids", note: "Cornrows, stitch and freestyle", photo: PHOTOS.mensStitch },
+  { name: "Kinky twists", note: "Spring, kinky and rope twists", photo: PHOTOS.springTwists },
+  { name: "Feed-ins & updos", note: "Ponytails, buns, color blends", photo: PHOTOS.spaceBuns },
+  { name: "Men's braids", note: "Cornrows, stitch and freestyle", photo: PHOTOS.mensZigzag },
   { name: "Kids' braids", note: "With or without beads", photo: PHOTOS.kidsBeads },
 ];
 
@@ -88,15 +93,18 @@ export const SERVICES_NOTE =
   "Every style is priced by size, length and hair. Call for a quote.";
 
 export const GALLERY: Photo[] = [
+  PHOTOS.swirlStitch,
   PHOTOS.twistMohawk,
   PHOTOS.bob,
+  PHOTOS.feedIn,
   PHOTOS.ropeTwists,
   PHOTOS.mensFreestyle,
   PHOTOS.knotlessWaves,
+  PHOTOS.kinky,
   PHOTOS.stitchCurls,
   PHOTOS.mohawkCurls,
-  PHOTOS.mensBack,
-  PHOTOS.mensFreestyle2,
+  PHOTOS.mensStitch,
+  PHOTOS.boho,
 ];
 
 export const VISIT = {
