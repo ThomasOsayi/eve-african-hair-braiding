@@ -54,16 +54,16 @@ export default function Home() {
           <figure className="hero-main">
             <div className="hero-main-frame">
               <Image
-                src={PHOTOS.lavender.src}
-                alt={PHOTOS.lavender.alt}
+                src={PHOTOS.bohoHoney.src}
+                alt={PHOTOS.bohoHoney.alt}
                 fill
                 priority
                 quality={85}
                 sizes="(max-width: 999px) 100vw, 680px"
-                style={{ objectPosition: PHOTOS.lavender.pos }}
+                style={{ objectPosition: PHOTOS.bohoHoney.pos }}
               />
             </div>
-            <figcaption>Feed-in ponytail, lavender and violet</figcaption>
+            <figcaption>Boho knotless braids, honey blonde</figcaption>
             <p className="hero-sticker" aria-hidden="true">
               women, men
               <br />& kids
@@ -71,12 +71,12 @@ export default function Home() {
             <figure className="hero-inset" data-reveal="clip">
               <div>
                 <Image
-                  src={PHOTOS.knotlessLong.src}
-                  alt={PHOTOS.knotlessLong.alt}
+                  src={PHOTOS.springTwists.src}
+                  alt={PHOTOS.springTwists.alt}
                   fill
                   quality={85}
                   sizes="240px"
-                  style={{ objectPosition: PHOTOS.knotlessLong.pos }}
+                  style={{ objectPosition: PHOTOS.springTwists.pos }}
                 />
               </div>
             </figure>

@@ -38,11 +38,11 @@ export const metadata: Metadata = {
     siteName: SITE.name,
     locale: "en_US",
     type: "website",
-    images: ["/images/lavender-ponytail.jpg"],
+    images: ["/images/boho-knotless-honey.jpg"],
   },
 };
 
-export const viewport: Viewport = { themeColor: "#f2ece4" };
+export const viewport: Viewport = { themeColor: "#1f5a4b" };
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -50,7 +50,7 @@ const jsonLd = {
   name: SITE.name,
   telephone: SITE.phone,
   url: base,
-  image: `${base}/images/lavender-ponytail.jpg`,
+  image: `${base}/images/boho-knotless-honey.jpg`,
   sameAs: [SITE.instagramUrl],
   areaServed: "Las Vegas, NV",
 };

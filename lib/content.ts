@@ -94,6 +94,7 @@ export const SERVICES_NOTE =
 
 export const GALLERY: Photo[] = [
   PHOTOS.swirlStitch,
+  PHOTOS.lavender,
   PHOTOS.twistMohawk,
   PHOTOS.bob,
   PHOTOS.feedIn,
@@ -104,7 +105,6 @@ export const GALLERY: Photo[] = [
   PHOTOS.stitchCurls,
   PHOTOS.mohawkCurls,
   PHOTOS.mensStitch,
-  PHOTOS.boho,
 ];
 
 export const VISIT = {
