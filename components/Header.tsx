@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { NAV, SITE, TEL, TEL2 } from "@/lib/content";
+import { NAV, SITE, SMS, SMS2, TEL, TEL2 } from "@/lib/content";
 
 export default function Header() {
   const [solid, setSolid] = useState(false);
@@ -38,7 +38,7 @@ export default function Header() {
         </nav>
 
         <a className="hdr-call" href={TEL}>
-          Call {SITE.phoneDisplay}
+          Call or text {SITE.phoneDisplay}
         </a>
 
         <button
@@ -63,18 +63,22 @@ export default function Header() {
           ))}
         </nav>
         <div className="sheet-call">
-          <p className="label">Call to book</p>
-          <a href={TEL} tabIndex={open ? 0 : -1}>
-            {SITE.phoneDisplay}
-          </a>
-          <a href={TEL2} tabIndex={open ? 0 : -1}>
-            {SITE.phone2Display}
-          </a>
-          <p className="sheet-addr">
-            {SITE.street}
-            <br />
-            {SITE.city} · By appointment only
-          </p>
+          <p className="label">Call or text to book</p>
+          {[
+            [SITE.phoneDisplay, TEL, SMS],
+            [SITE.phone2Display, TEL2, SMS2],
+          ].map(([num, tel, sms]) => (
+            <div className="sheet-num" key={num}>
+              <span>{num}</span>
+              <a href={tel} tabIndex={open ? 0 : -1}>
+                Call
+              </a>
+              <a href={sms} tabIndex={open ? 0 : -1}>
+                Text
+              </a>
+            </div>
+          ))}
+          <p className="sheet-addr">{SITE.area} · By appointment only</p>
         </div>
       </div>
     </>

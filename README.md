@@ -1,7 +1,7 @@
 # Eve African Hair Braiding
 
-Marketing site for Eve African Hair Braiding, 610 E. Sahara Ave, Suite 12, Las Vegas.
-Next.js (App Router) + TypeScript, deployed on Vercel. The only call to action is calling Eve.
+Marketing site for Eve African Hair Braiding, Las Vegas. By appointment only; the address is intentionally not published.
+Next.js (App Router) + TypeScript, deployed on Vercel. The only call to action is calling or texting Eve.
 
 ## Editing content
 

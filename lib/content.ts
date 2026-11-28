@@ -49,8 +49,7 @@ export const SITE = {
   phoneDisplay: "(702) 202-2687",
   phone2: "+17027826746",
   phone2Display: "(702) 782-6746",
-  street: "610 E. Sahara Ave, Suite 12",
-  city: "Las Vegas, NV 89104",
+  area: "Las Vegas, NV",
   instagram: "eve_vegas_braids",
   instagramUrl: "https://instagram.com/eve_vegas_braids",
   url: "https://eveafricanbraiding.com",
@@ -58,15 +57,17 @@ export const SITE = {
 
 export const TEL = `tel:${SITE.phone}`;
 export const TEL2 = `tel:${SITE.phone2}`;
+export const SMS = `sms:${SITE.phone}`;
+export const SMS2 = `sms:${SITE.phone2}`;
 
 export const HERO = {
   kicker: "Eve African Hair Braiding · Las Vegas",
   title: ["Every part,", "placed by hand."],
-  body: "Knotless, box, boho and stitch braids, twists and cornrows, for women, men and kids. By appointment, booked over the phone with Eve.",
+  body: "Knotless, box, boho and stitch braids, twists and cornrows, for women, men and kids. By appointment only. Call or text Eve to book.",
 };
 
 export const INTRO = {
-  text: "When you call, you talk to Eve. Tell her the style, the length and the size you want, send a picture if you have one, and she will quote you straight and give you a time.",
+  text: "When you call or text, you reach Eve. Tell her the style, the length and the size you want, send a picture if you have one, and she will quote you straight and give you a time.",
   sign: "See you in the chair! Eve",
 };
 
@@ -102,7 +103,8 @@ export const VISIT = {
   photo: PHOTOS.silver,
   rows: [
     { label: "Appointments", value: "By appointment only" },
-    { label: "Booking", value: "Over the phone, directly with Eve" },
+    { label: "Booking", value: "Call or text Eve directly" },
+    { label: "Location", value: "Las Vegas, NV" },
     { label: "Bring", value: "A photo of the style you want" }, // VERIFY with Eve
   ],
 };
@@ -110,5 +112,5 @@ export const VISIT = {
 export const NAV = [
   { href: "#menu", label: "Styles" },
   { href: "#work", label: "Work" },
-  { href: "#visit", label: "Visit" },
+  { href: "#book", label: "Book" },
 ];

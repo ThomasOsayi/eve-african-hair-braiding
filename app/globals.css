@@ -87,6 +87,8 @@ em { font-style: italic; }
   transition: background 0.3s var(--ease), border-color 0.3s var(--ease);
 }
 .btn:hover { background: var(--plum); border-color: var(--plum); }
+.btn-line { background: transparent; color: var(--violet); }
+.btn-line:hover { background: var(--violet); color: #fff; border-color: var(--violet); }
 .label { color: var(--violet); }
 
 /* underline links */
@@ -181,7 +183,9 @@ em { font-style: italic; }
   }
   .sheet-call { margin-top: auto; padding-top: 40px; display: grid; gap: 8px; }
   .sheet-call .label { color: var(--lilac-2); margin-bottom: 6px; }
-  .sheet-call a { font-size: 24px; font-weight: 500; }
+  .sheet-num { display: flex; align-items: baseline; gap: 18px; font-size: 22px; font-weight: 500; }
+  .sheet-num span { margin-right: auto; }
+  .sheet-num a { font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--lilac-2); padding: 10px 0; }
   .sheet-addr { margin-top: 18px; font-size: 14px; color: var(--on-dark-2); line-height: 1.6; }
   .menu-open, .menu-open body { overflow: hidden; }
   .menu-open .callbar { display: none; }
@@ -458,6 +462,10 @@ em { font-style: italic; }
 }
 .visit-list dt { color: var(--ink-2); }
 .visit-list dd { font-weight: 500; line-height: 1.75; }
+.visit-street em { color: var(--violet); }
+.visit-phones { display: grid; gap: 8px; }
+.visit-phones span { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; }
+.visit-phones a { color: var(--violet); font-weight: 600; }
 @media (max-width: 899px) {
   .visit { grid-template-columns: 1fr; }
   .visit-list > div { grid-template-columns: 112px 1fr; }
@@ -520,11 +528,10 @@ em { font-style: italic; }
     position: fixed;
     inset: auto 0 0 0;
     z-index: 60;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     height: calc(58px + env(safe-area-inset-bottom));
-    padding: 0 var(--gutter) env(safe-area-inset-bottom);
+    padding-bottom: env(safe-area-inset-bottom);
     background: var(--violet);
     color: #fff;
     font-size: 13px;
@@ -532,7 +539,8 @@ em { font-style: italic; }
     letter-spacing: 0.14em;
     text-transform: uppercase;
   }
-  .callbar span:last-child { letter-spacing: 0.04em; font-size: 15px; }
+  .callbar a { display: grid; place-items: center; }
+  .callbar a + a { background: var(--plum); }
 }
 
 /* ================= Motion ================= */

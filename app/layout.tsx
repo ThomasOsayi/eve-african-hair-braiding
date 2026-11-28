@@ -29,11 +29,11 @@ const base = process.env.VERCEL_PROJECT_PRODUCTION_URL
 export const metadata: Metadata = {
   title: "Eve African Hair Braiding | Braids in Las Vegas, NV",
   description:
-    "Knotless, box, boho and stitch braids, twists and cornrows for women, men and kids on East Sahara Ave, Las Vegas. By appointment. Call Eve to book.",
+    "Knotless, box, boho and stitch braids, twists and cornrows for women, men and kids in Las Vegas. By appointment only. Call or text Eve to book.",
   metadataBase: new URL(base),
   openGraph: {
     title: "Eve African Hair Braiding | Las Vegas",
-    description: "African hair braiding on East Sahara, by appointment. Call Eve to book.",
+    description: "African hair braiding in Las Vegas, by appointment. Call or text Eve to book.",
     url: base,
     siteName: SITE.name,
     locale: "en_US",
@@ -53,14 +53,6 @@ const jsonLd = {
   image: `${base}/images/lavender-ponytail.jpg`,
   sameAs: [SITE.instagramUrl],
   areaServed: "Las Vegas, NV",
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: SITE.street,
-    addressLocality: "Las Vegas",
-    addressRegion: "NV",
-    postalCode: "89104",
-    addressCountry: "US",
-  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

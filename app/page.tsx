@@ -11,6 +11,8 @@ import {
   SITE,
   TEL,
   TEL2,
+  SMS,
+  SMS2,
   VISIT,
 } from "@/lib/content";
 
@@ -37,6 +39,9 @@ export default function Home() {
             <div className="hero-actions">
               <a className="btn" href={TEL}>
                 Call to book
+              </a>
+              <a className="btn btn-line" href={SMS}>
+                Text to book
               </a>
               <p className="hero-phones">
                 <a href={TEL}>{SITE.phoneDisplay}</a>
@@ -171,7 +176,7 @@ export default function Home() {
         </div>
 
         {/* ---------- Visit ---------- */}
-        <section className="visit" id="visit">
+        <section className="visit" id="book">
           <figure className="visit-photo" data-reveal="clip">
             <div>
               <Image
@@ -184,13 +189,13 @@ export default function Home() {
             </div>
           </figure>
           <div className="visit-copy" data-reveal>
-            <p className="label">Visit</p>
+            <p className="label">Book</p>
             <h2 className="visit-street">
-              610 E. Sahara Ave,
+              Call or text
               <br />
-              Suite 12
+              <em>to book.</em>
             </h2>
-            <p className="visit-city">{SITE.city}</p>
+            <p className="visit-city">Tell Eve the style you want and she will give you a time.</p>
             <dl className="visit-list">
               {VISIT.rows.map((r) => (
                 <div key={r.label}>
@@ -200,10 +205,17 @@ export default function Home() {
               ))}
               <div>
                 <dt>Phone</dt>
-                <dd>
-                  <a href={TEL}>{SITE.phoneDisplay}</a>
-                  <br />
-                  <a href={TEL2}>{SITE.phone2Display}</a>
+                <dd className="visit-phones">
+                  <span>
+                    {SITE.phoneDisplay}
+                    <a href={TEL}>Call</a>
+                    <a href={SMS}>Text</a>
+                  </span>
+                  <span>
+                    {SITE.phone2Display}
+                    <a href={TEL2}>Call</a>
+                    <a href={SMS2}>Text</a>
+                  </span>
                 </dd>
               </div>
               <div>
@@ -222,11 +234,13 @@ export default function Home() {
       {/* ---------- Footer ---------- */}
       <footer className="foot">
         <div className="foot-call" data-reveal>
-          <p className="label">Book your appointment</p>
+          <p className="label">Call or text to book</p>
           <a className="foot-phone" href={TEL}>
             {SITE.phoneDisplay}
           </a>
           <p className="foot-alt">
+            <a href={SMS}>Text this number</a>
+            <span aria-hidden="true"> · </span>
             or <a href={TEL2}>{SITE.phone2Display}</a>
           </p>
         </div>
@@ -241,7 +255,7 @@ export default function Home() {
             © {year} {SITE.name}
           </span>
           <span>
-            {SITE.street}, {SITE.city}
+            {SITE.area} · By appointment only
           </span>
           <a href={SITE.instagramUrl} target="_blank" rel="noopener noreferrer">
             @{SITE.instagram}
@@ -249,10 +263,10 @@ export default function Home() {
         </div>
       </footer>
 
-      <a className="callbar" href={TEL}>
-        <span>Call to book</span>
-        <span>{SITE.phoneDisplay}</span>
-      </a>
+      <div className="callbar">
+        <a href={TEL}>Call to book</a>
+        <a href={SMS}>Text to book</a>
+      </div>
 
       <Reveal />
     </>
