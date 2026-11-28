@@ -2,7 +2,7 @@ const STYLES = [
   "Knotless Braids",
   "Boho Braids",
   "Cornrows",
-  "Passion Twists",
+  "Kinky Twists",
   "Box Braids",
   "Men's Braids",
 ];

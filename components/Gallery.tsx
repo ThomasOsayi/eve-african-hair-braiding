@@ -11,6 +11,10 @@ const TILES = [
   { src: "/work/08-kids-braids-beads.png", alt: "Kids knotless braids with beads" },
   { src: "/work/04-mens-freestyle-braids.png", alt: "Men's freestyle stitch braids" },
   { src: "/work/12-braided-bob.png", alt: "Braided bob" },
+  { src: "/work/07-twist-mohawk-caramel.png", alt: "Twist mohawk with caramel curly ends" },
+  { src: "/work/11-knotless-braids-classic.png", alt: "Classic knotless braids" },
+  { src: "/work/15-mens-cornrows-back.png", alt: "Men's straight-back cornrows" },
+  { src: "/work/05-stitch-braids-with-curls.png", alt: "Stitch braids with curls" },
 ];
 
 export default function Gallery() {

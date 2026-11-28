@@ -6,8 +6,8 @@ const CARDS = [
   {
     tag: "Most Requested",
     name: "Knotless Braids",
-    src: "/work/11-knotless-braids-classic.png",
-    alt: "Knotless braids",
+    src: "/work/19-knotless-braids-long.png",
+    alt: "Long knotless braids",
   },
   {
     tag: "With Curls",
@@ -18,14 +18,14 @@ const CARDS = [
   {
     tag: "Clean Parts",
     name: "Cornrows & Stitch",
-    src: "/work/05-stitch-braids-with-curls.png",
-    alt: "Braided crown with clean parts",
+    src: "/work/18-kids-stitch-braids.png",
+    alt: "Stitch braids with curly ends",
   },
   {
-    tag: "Light & Soft",
-    name: "Passion Twists",
+    tag: "Natural Texture",
+    name: "Kinky Twists",
     src: "/work/10-passion-twists-bob-burgundy.png",
-    alt: "Close-up of twist texture",
+    alt: "Burgundy kinky twists",
   },
   {
     tag: "The Classic",

@@ -75,10 +75,6 @@ export default function Hero() {
             <PhoneIcon />
             Call {SITE.phoneDisplay}
           </a>
-          <div className="hero-hours">
-            <strong>{SITE.address1}</strong>
-            {SITE.address2}
-          </div>
         </div>
       </div>
 
@@ -86,8 +82,8 @@ export default function Hero() {
         <div className="hero-frame">
           <div className="ph" aria-hidden="true" style={{ position: "absolute", inset: 0 }} />
           <Image
-            src="/work/07-twist-mohawk-caramel.png"
-            alt="Long box braids styled at Eve African Hair Braiding"
+            src="/work/20-lavender-feed-in-ponytail.png"
+            alt="Lavender and purple feed-in braids styled into a high ponytail"
             fill
             priority
             sizes="(max-width: 920px) 90vw, 40vw"
