@@ -1,48 +1,61 @@
-import type { Metadata } from "next";
-import { Fraunces, Karla } from "next/font/google";
-import { SITE } from "@/lib/site";
+import type { Metadata, Viewport } from "next";
+import { Newsreader, Hanken_Grotesk, Nothing_You_Could_Do } from "next/font/google";
+import { SITE } from "@/lib/content";
 import "./globals.css";
 
-const fraunces = Fraunces({
+const serif = Newsreader({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
   style: ["normal", "italic"],
-  variable: "--font-display",
+  axes: ["opsz"],
+  variable: "--font-serif",
 });
 
-const karla = Karla({
+const sans = Hanken_Grotesk({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-body",
+  weight: ["400", "500", "600"],
+  variable: "--font-sans",
 });
+
+const hand = Nothing_You_Could_Do({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-hand",
+});
+
+const base = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : SITE.url;
 
 export const metadata: Metadata = {
   title: "Eve African Hair Braiding | Braids in Las Vegas, NV",
   description:
-    "Knotless braids, boho braids, cornrows, twists and more on East Sahara Ave in Las Vegas. Gentle tension, clean parts, healthy hair. Call to book your appointment with Eve.",
-  metadataBase: new URL(SITE.url),
+    "Knotless, box, boho and stitch braids, twists and cornrows for women, men and kids on East Sahara Ave, Las Vegas. By appointment. Call Eve to book.",
+  metadataBase: new URL(base),
   openGraph: {
     title: "Eve African Hair Braiding | Las Vegas",
-    description:
-      "Knotless, boho, cornrows, twists and more. Call to book with Eve.",
-    url: SITE.url,
+    description: "African hair braiding on East Sahara, by appointment. Call Eve to book.",
+    url: base,
     siteName: SITE.name,
     locale: "en_US",
     type: "website",
+    images: ["/images/lavender-ponytail.jpg"],
   },
 };
 
-// Local SEO: tells Google this is a hair salon at this address with this phone
+export const viewport: Viewport = { themeColor: "#f2ece4" };
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "HairSalon",
   name: SITE.name,
   telephone: SITE.phone,
-  url: SITE.url,
+  url: base,
+  image: `${base}/images/lavender-ponytail.jpg`,
   sameAs: [SITE.instagramUrl],
+  areaServed: "Las Vegas, NV",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "610 E. Sahara Ave, Suite 12",
+    streetAddress: SITE.street,
     addressLocality: "Las Vegas",
     addressRegion: "NV",
     postalCode: "89104",
@@ -50,11 +63,9 @@ const jsonLd = {
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${karla.variable}`}>
+    <html lang="en" className={`${serif.variable} ${sans.variable} ${hand.variable}`}>
       <body>
         <script
           type="application/ld+json"

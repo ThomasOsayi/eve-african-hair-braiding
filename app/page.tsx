@@ -1,29 +1,235 @@
-import Nav from "@/components/Nav";
-import Hero from "@/components/Hero";
-import Marquee from "@/components/Marquee";
-import StylesGrid from "@/components/StylesGrid";
-import WhyEve from "@/components/WhyEve";
-import Gallery from "@/components/Gallery";
-import Visit from "@/components/Visit";
-import FooterCta from "@/components/FooterCta";
-import FloatingCall from "@/components/FloatingCall";
-import Reveals from "@/components/Reveals";
+import Image from "next/image";
+import Header from "@/components/Header";
+import Reveal from "@/components/Reveal";
+import {
+  GALLERY,
+  HERO,
+  INTRO,
+  PHOTOS,
+  SERVICES,
+  SERVICES_NOTE,
+  SITE,
+  TEL,
+  TEL2,
+  VISIT,
+} from "@/lib/content";
 
 export default function Home() {
+  const year = new Date().getFullYear();
+
   return (
     <>
-      <Nav />
+      <Header />
+
       <main>
-        <Hero />
-        <Marquee />
-        <StylesGrid />
-        <WhyEve />
-        <Gallery />
-        <Visit />
-        <FooterCta />
+        {/* ---------- Hero ---------- */}
+        <section className="hero" id="top">
+          <div className="hero-copy">
+            <p className="label">{HERO.kicker}</p>
+            <h1 className="hero-title">
+              {HERO.title.map((line, i) => (
+                <span className="line" key={i} style={{ ["--i" as string]: i }}>
+                  <span>{i === 1 ? <em>{line}</em> : line}</span>
+                </span>
+              ))}
+            </h1>
+            <p className="hero-body">{HERO.body}</p>
+            <div className="hero-actions">
+              <a className="btn" href={TEL}>
+                Call to book
+              </a>
+              <p className="hero-phones">
+                <a href={TEL}>{SITE.phoneDisplay}</a>
+                <span aria-hidden="true">/</span>
+                <a href={TEL2}>{SITE.phone2Display}</a>
+              </p>
+            </div>
+          </div>
+
+          <figure className="hero-main">
+            <div className="hero-main-frame">
+              <Image
+                src={PHOTOS.lavender.src}
+                alt={PHOTOS.lavender.alt}
+                fill
+                priority
+                quality={85}
+                sizes="(max-width: 999px) 100vw, 680px"
+                style={{ objectPosition: PHOTOS.lavender.pos }}
+              />
+            </div>
+            <figcaption>Feed-in ponytail, lavender and violet</figcaption>
+            <figure className="hero-inset" data-reveal="clip">
+              <div>
+                <Image
+                  src={PHOTOS.knotlessLong.src}
+                  alt={PHOTOS.knotlessLong.alt}
+                  fill
+                  quality={85}
+                  sizes="240px"
+                  style={{ objectPosition: PHOTOS.knotlessLong.pos }}
+                />
+              </div>
+            </figure>
+          </figure>
+
+        </section>
+
+        {/* ---------- Intro ---------- */}
+        <section className="intro">
+          <div className="intro-panel" data-reveal>
+            <p className="intro-text">{INTRO.text}</p>
+            <p className="intro-sign">{INTRO.sign}</p>
+          </div>
+          <figure className="intro-photo" data-reveal="clip">
+            <div>
+              <Image
+                src={PHOTOS.bohoBack.src}
+                alt={PHOTOS.bohoBack.alt}
+                fill
+                quality={85}
+                sizes="(max-width: 899px) 70vw, 380px"
+              />
+            </div>
+          </figure>
+        </section>
+
+        {/* ---------- Styles menu ---------- */}
+        <section className="menu" id="menu">
+          <div className="menu-head" data-reveal>
+            <h2>The styles</h2>
+            <p>{SERVICES_NOTE}</p>
+          </div>
+          <ul className="menu-list">
+            {SERVICES.map((s) => (
+              <li key={s.name} data-reveal>
+                <a className="menu-row" href={TEL}>
+                  <span className="menu-name">{s.name}</span>
+                  <span className="menu-note">{s.note}</span>
+                  <span className="menu-ask">Call for a quote</span>
+                  <span className="menu-thumb">
+                    <Image
+                      src={s.photo.src}
+                      alt={s.photo.alt}
+                      fill
+                      quality={85}
+                      sizes="120px"
+                      style={{ objectPosition: s.photo.pos }}
+                    />
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* ---------- Work ---------- */}
+        <section className="work" id="work">
+          <div className="work-head" data-reveal>
+            <h2>From the chair</h2>
+            <a href={SITE.instagramUrl} target="_blank" rel="noopener noreferrer">
+              More on Instagram, @{SITE.instagram}
+            </a>
+          </div>
+          <div className="work-grid">
+            {GALLERY.map((ph) => (
+              <figure key={ph.src} data-reveal>
+                <Image
+                  src={ph.src}
+                  alt={ph.alt}
+                  width={ph.w}
+                  height={ph.h}
+                  quality={85}
+                  sizes="(max-width: 899px) 50vw, 33vw"
+                />
+                <figcaption>{ph.alt}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+
+        {/* ---------- Visit ---------- */}
+        <section className="visit" id="visit">
+          <figure className="visit-photo" data-reveal="clip">
+            <div>
+              <Image
+                src={VISIT.photo.src}
+                alt={VISIT.photo.alt}
+                fill
+                quality={85}
+                sizes="(max-width: 899px) 100vw, 46vw"
+              />
+            </div>
+          </figure>
+          <div className="visit-copy" data-reveal>
+            <p className="label">Visit</p>
+            <h2 className="visit-street">
+              610 E. Sahara Ave,
+              <br />
+              Suite 12
+            </h2>
+            <p className="visit-city">{SITE.city}</p>
+            <dl className="visit-list">
+              {VISIT.rows.map((r) => (
+                <div key={r.label}>
+                  <dt>{r.label}</dt>
+                  <dd>{r.value}</dd>
+                </div>
+              ))}
+              <div>
+                <dt>Phone</dt>
+                <dd>
+                  <a href={TEL}>{SITE.phoneDisplay}</a>
+                  <br />
+                  <a href={TEL2}>{SITE.phone2Display}</a>
+                </dd>
+              </div>
+              <div>
+                <dt>Instagram</dt>
+                <dd>
+                  <a href={SITE.instagramUrl} target="_blank" rel="noopener noreferrer">
+                    @{SITE.instagram}
+                  </a>
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </section>
       </main>
-      <FloatingCall />
-      <Reveals />
+
+      {/* ---------- Footer ---------- */}
+      <footer className="foot">
+        <div className="foot-call" data-reveal>
+          <p className="label">Book your appointment</p>
+          <a className="foot-phone" href={TEL}>
+            {SITE.phoneDisplay}
+          </a>
+          <p className="foot-alt">
+            or <a href={TEL2}>{SITE.phone2Display}</a>
+          </p>
+        </div>
+        <p className="foot-mark" aria-hidden="true">
+          Eve
+        </p>
+        <div className="foot-small">
+          <span>
+            © {year} {SITE.name}
+          </span>
+          <span>
+            {SITE.street}, {SITE.city}
+          </span>
+          <a href={SITE.instagramUrl} target="_blank" rel="noopener noreferrer">
+            @{SITE.instagram}
+          </a>
+        </div>
+      </footer>
+
+      <a className="callbar" href={TEL}>
+        <span>Call to book</span>
+        <span>{SITE.phoneDisplay}</span>
+      </a>
+
+      <Reveal />
     </>
   );
 }
